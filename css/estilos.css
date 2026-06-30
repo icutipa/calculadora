@@ -1,0 +1,296 @@
+/* ===== RESET Y VARIABLES EN ESPAÑOL ===== */
+:root {
+    --fondo-principal: #1a1a2e;
+    --fondo-secundario: #16213e;
+    --fondo-boton: #0f3460;
+    --fondo-boton-hover: #1a4b8c;
+    --fondo-operador: #e94560;
+    --fondo-operador-hover: #ff6b81;
+    --fondo-igual: #00b894;
+    --fondo-igual-hover: #00d2a0;
+    --fondo-limpiar: #636e72;
+    --fondo-limpiar-hover: #7f8c8d;
+    --color-texto-principal: #ffffff;
+    --color-texto-secundario: #a0a0b0;
+    --color-texto-oscuro: #2d3436;
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --borde-redondeado: 20px;
+    --transicion: all 0.3s ease;
+}
+
+/* ===== ESTILOS BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.contenedor-calculadora {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.calculadora {
+    background: var(--fondo-principal);
+    border-radius: var(--borde-redondeado);
+    padding: 25px;
+    box-shadow: var(--sombra), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* ===== ENCABEZADO CON NOMBRE ===== */
+.encabezado-calculadora {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nombre-calculadora {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--color-texto-principal);
+    font-weight: 600;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.linea-decorativa {
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(90deg, #e94560, #00b894);
+    margin: 8px auto;
+    border-radius: 2px;
+}
+
+.subtitulo-calculadora {
+    color: var(--color-texto-secundario);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+/* ===== PANTALLA ===== */
+.pantalla-calculadora {
+    background: var(--fondo-secundario);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    word-wrap: break-word;
+    word-break: break-all;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pantalla-expresion {
+    color: var(--color-texto-secundario);
+    font-size: 1.2rem;
+    min-height: 24px;
+    margin-bottom: 8px;
+    transition: var(--transicion);
+    width: 100%;
+    text-align: right;
+}
+
+.pantalla-resultado {
+    color: var(--color-texto-principal);
+    font-size: 2.8rem;
+    font-weight: 300;
+    transition: var(--transicion);
+    width: 100%;
+    text-align: right;
+}
+
+/* ===== GRILLA DE BOTONES ===== */
+.botones-calculadora {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* ===== ESTILOS DE BOTONES ===== */
+.boton {
+    background: var(--fondo-boton);
+    color: var(--color-texto-principal);
+    border: none;
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 1.3rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transicion);
+    user-select: none;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.boton:hover {
+    background: var(--fondo-boton-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.boton:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Efecto de brillo al hacer clic */
+.boton::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.boton:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ===== VARIANTES DE BOTONES ===== */
+.boton-operador {
+    background: var(--fondo-operador);
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.boton-operador:hover {
+    background: var(--fondo-operador-hover);
+}
+
+.boton-igual {
+    background: var(--fondo-igual);
+    color: var(--color-texto-oscuro);
+    font-weight: 700;
+    font-size: 1.5rem;
+    grid-column: span 1;
+}
+
+.boton-igual:hover {
+    background: var(--fondo-igual-hover);
+}
+
+.boton-limpiar {
+    background: var(--fondo-limpiar);
+    font-weight: 600;
+}
+
+.boton-limpiar:hover {
+    background: var(--fondo-limpiar-hover);
+}
+
+.boton-cero {
+    grid-column: span 2;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    .contenedor-calculadora {
+        max-width: 100%;
+    }
+    
+    .calculadora {
+        padding: 20px;
+    }
+    
+    .nombre-calculadora {
+        font-size: 1.8rem;
+    }
+    
+    .botones-calculadora {
+        gap: 10px;
+    }
+    
+    .boton {
+        padding: 18px 15px;
+        font-size: 1.1rem;
+        border-radius: 10px;
+    }
+    
+    .pantalla-resultado {
+        font-size: 2.2rem;
+    }
+    
+    .pantalla-expresion {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 350px) {
+    .calculadora {
+        padding: 15px;
+    }
+    
+    .botones-calculadora {
+        gap: 8px;
+    }
+    
+    .boton {
+        padding: 15px 12px;
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .contenedor-calculadora {
+        max-width: 450px;
+    }
+    
+    .boton {
+        padding: 22px;
+        font-size: 1.4rem;
+    }
+}
+
+/* ===== ANIMACIÓN DE ENTRADA ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculadora {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* ===== EFECTO DE VIDRIO (GLASSMORPHISM) ===== */
+.calculadora {
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
